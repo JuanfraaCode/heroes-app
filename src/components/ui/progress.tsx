@@ -1,12 +1,15 @@
-import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { cn } from "cn"
-
+import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
+import { cn } from "cn";
+ 
 function Progress({
   className,
   children,
   value,
+  activeColor = 'bg-primary',
   ...props
-}: ProgressPrimitive.Root.Props) {
+}: React.ComponentProps<typeof ProgressPrimitive.Root> & {
+  activeColor?: string;
+}) {
   return (
     <ProgressPrimitive.Root
       value={value}
@@ -16,17 +19,17 @@ function Progress({
     >
       {children}
       <ProgressTrack>
-        <ProgressIndicator />
+        <ProgressIndicator activeColor={activeColor} />
       </ProgressTrack>
     </ProgressPrimitive.Root>
   )
 }
-
+ 
 function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-muted",
+        "relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full bg-muted",
         className
       )}
       data-slot="progress-track"
@@ -34,20 +37,23 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
     />
   )
 }
-
+ 
 function ProgressIndicator({
   className,
+  activeColor = 'bg-primary',
   ...props
-}: ProgressPrimitive.Indicator.Props) {
+}: React.ComponentProps<typeof ProgressPrimitive.Indicator> & {
+  activeColor?: string;
+}) {
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("h-full bg-primary transition-all", className)}
+      className={cn(activeColor,"h-full transition-all",className)}
       {...props}
     />
   )
 }
-
+ 
 function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
@@ -57,7 +63,7 @@ function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
     />
   )
 }
-
+ 
 function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
@@ -70,11 +76,8 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
     />
   )
 }
-
+ 
 export {
-  Progress,
-  ProgressTrack,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressValue,
-}
+  Progress, ProgressIndicator,
+  ProgressLabel, ProgressTrack, ProgressValue
+};
