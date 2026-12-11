@@ -19,7 +19,9 @@ export const HeroesLayout = () => {
         </li>
       </ul>
 
-      <Outlet />
+      <section className="mt-10">
+        <Outlet />
+      </section>
     </div>
 
   )
