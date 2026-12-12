@@ -6,7 +6,6 @@
   ],
   // Tailwind
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
