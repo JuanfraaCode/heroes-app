@@ -11,9 +11,6 @@ interface Props {
   hero: Hero;
 }
 
-
-
-
 export const HeroGridCard = ({hero}: Props) => {
 
   const navigate = useNavigate();
@@ -123,7 +120,7 @@ export const HeroGridCard = ({hero}: Props) => {
                 <div className="flex flex-wrap gap-1">
                   {
                     hero.powers.slice(0,3).map(power => (
-                      <Badge variant="outline" className="text-xs">
+                      <Badge variant="outline" className="text-xs" key={power}>
                         {power}
                       </Badge>
                     ))
