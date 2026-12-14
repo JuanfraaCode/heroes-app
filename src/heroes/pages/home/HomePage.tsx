@@ -9,6 +9,7 @@ import { HeroGrid } from "@/heroes/components/HeroGrid"
 import { CustomPagination } from "@/components/custom/CustomPagination"
 import { CustomBreadcrumbs } from "@/components/custom/CustomBreadcrumbs"
 import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page-action"
+import { useHeroSummary } from "@/heroes/hooks/useHeroSummary"
 
 
 export const HomePage = () => {
@@ -24,13 +25,15 @@ export const HomePage = () => {
     return validTabs.includes(activeTab) ? activeTab : 'all';
   }, [activeTab])
 
-  // const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'heroes' | 'villains'>('all');
-
+  //usePaginatedHero
   const { data: heroesResponse } = useQuery({
     queryKey: ['heroes', {page, limit}],
     queryFn: () => getHeroesByPageAction(+page, +limit),
     staleTime: 1000 * 60 * 5, // 5 minutos
   });
+ 
+  const {data: summary} = useHeroSummary();
+
   
   return (
     <>
@@ -52,7 +55,7 @@ export const HomePage = () => {
             <TabsTrigger value="all" onClick={() => setSearchParams((prev) => {
               prev.set('tab', 'all');
               return prev;
-            })}>All Characters (16)</TabsTrigger>
+            })}>All Characters ({summary?.totalHeroes})</TabsTrigger>
             <TabsTrigger value="favorites" className="flex items-center gap-2" onClick={() => setSearchParams((prev) => {
               prev.set('tab', 'favorites');
               return prev;
@@ -62,11 +65,11 @@ export const HomePage = () => {
             <TabsTrigger value="heroes" onClick={() => setSearchParams((prev) => {
               prev.set('tab', 'heroes');
               return prev;
-            })}>Heroes (12)</TabsTrigger>
+            })}>Heroes ({summary?.heroCount})</TabsTrigger>
             <TabsTrigger value="villains" onClick={() => setSearchParams((prev) => {
               prev.set('tab', 'villains');
               return prev;
-            })}>Villains (2)</TabsTrigger>
+            })}>Villains ({summary?.villainCount})</TabsTrigger>
           </TabsList>
 
           <TabsContent value="all">
