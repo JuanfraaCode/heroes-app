@@ -5,7 +5,7 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const getHeroAction = async (idSlug: string) => {
   
-  const { data } = await await heroApi.get<Hero>(`/${idSlug}`);
+  const { data } = await heroApi.get<Hero>(`/${idSlug}`);
 
   return {
     ... data,
