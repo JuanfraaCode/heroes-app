@@ -10,11 +10,13 @@ import { CustomBreadcrumbs } from "@/components/custom/CustomBreadcrumbs"
 
 import { useHeroSummary } from "@/heroes/hooks/useHeroSummary"
 import { usePaginatedHero } from "@/heroes/hooks/usePaginatedHero"
-
+import { FavoriteHeroContext } from "@/heroes/context/FavoriteHeroContext"
+import { use } from "react"
 
 export const HomePage = () => {
 
   const [ searchParams, setSearchParams ] = useSearchParams();
+  const { favoriteCount, favorites} = use( FavoriteHeroContext);
 
   const activeTab = searchParams.get('tab') ?? 'all';
   const page = searchParams.get('page') ?? '1';
@@ -28,6 +30,7 @@ export const HomePage = () => {
 
   const { data: heroesResponse } = usePaginatedHero(+page,+limit, category);
   const { data: summary } = useHeroSummary();
+
 
   
   return (
@@ -54,12 +57,14 @@ export const HomePage = () => {
 
               return prev;
             })}>All Characters ({summary?.totalHeroes})</TabsTrigger>
+
             <TabsTrigger value="favorites" className="flex items-center gap-2" onClick={() => setSearchParams((prev) => {
               prev.set('tab', 'favorites');
               return prev;
             })} >
-              Favorites (3)
+              Favorites ({ favoriteCount })
             </TabsTrigger>
+
             <TabsTrigger value="heroes" onClick={() => setSearchParams((prev) => {
               prev.set('tab', 'heroes');
               prev.set('category', 'hero');
@@ -80,23 +85,25 @@ export const HomePage = () => {
           </TabsContent>
           <TabsContent value="favorites">
             {/* Mostrar todos los personajes favoritos */}
-            <h1>Favoritos!!!</h1>
-            {/* <HeroGrid heroes = {heroesResponse?.heroes ?? []} /> */}
+            {/* <h1>Favoritos!!!</h1> */}
+            <HeroGrid heroes = {favorites} />
           </TabsContent>
           <TabsContent value="heroes">
             {/* Mostrar todos los heroes */}
-            <h1>Heroes!!!</h1>
             <HeroGrid heroes = {heroesResponse?.heroes ?? []} />
           </TabsContent>
           <TabsContent value="villains">
             {/* Mostrar todos los villanos */}
-            <h1>Villanos</h1>
             <HeroGrid heroes = {heroesResponse?.heroes ?? []} />
           </TabsContent>
         </Tabs>
 
         {/* Pagination */}
-        <CustomPagination totalPages={heroesResponse?.pages ?? 1}/>
+        {
+          selectedTab !== 'favorites' && (
+            <CustomPagination totalPages={heroesResponse?.pages ?? 1}/>
+          )
+        }
       </>
     </>
   )
