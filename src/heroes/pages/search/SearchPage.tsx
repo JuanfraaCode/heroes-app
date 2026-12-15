@@ -1,9 +1,27 @@
-import { CustomJumbotron } from "@/components/custom/CustomJumbotron";
-import { HeroStats } from "@/heroes/components/HeroStats";
+import { useQuery } from "@tanstack/react-query";
+
 import { SearchControls } from "./ui/SearchControls";
+import { HeroStats } from "@/heroes/components/HeroStats";
+import { CustomJumbotron } from "@/components/custom/CustomJumbotron";
 import { CustomBreadcrumbs } from "@/components/custom/CustomBreadcrumbs";
+import { searchHeroesAction } from "@/heroes/actions/search-heroes.action";
+import { useSearchParams } from "react-router";
+import { HeroGrid } from "@/heroes/components/HeroGrid";
 
 export const SearchPage = () => {
+
+  const [searchParams] = useSearchParams();
+
+  const name = searchParams.get('name') ?? undefined;
+
+  const { data: heroes = [], error ,isError } = useQuery({
+    queryKey: ['search', {name}],
+    queryFn: () => searchHeroesAction({name}),
+    staleTime: 1000 * 60 * 5,
+    retry: false,
+  });
+
+
   return (
     <>
     <CustomJumbotron
@@ -25,8 +43,15 @@ export const SearchPage = () => {
 
     {/* Filter and search */}
     <SearchControls />
-    </>
+    {
+      isError && <p>Error: {error.message}</p>
+    }
+    {
+     !isError && name && (
+     <HeroGrid heroes={heroes} />
+    )}
 
+    </>
   );
 };
 
