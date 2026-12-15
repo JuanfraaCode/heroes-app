@@ -7,6 +7,7 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 export const getHeroesByPageAction = async(
   page: number,
   limit: number = 6,
+  category: string = 'all',
 ): Promise<HeroesResponse> =>{
 
   if (isNaN(page)){
@@ -20,7 +21,8 @@ export const getHeroesByPageAction = async(
   const {data} = await heroApi.get<HeroesResponse>('/', {
     params: {
       limit: limit,
-      offset: (page - 1) * limit
+      offset: (page - 1) * limit,
+      category: category,
     },
   });
   console.log({data});
