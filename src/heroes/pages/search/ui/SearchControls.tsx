@@ -18,16 +18,22 @@ export const SearchControls = () => {
   const [ searchParams, setSearchParams ] = useSearchParams();
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const activeAccordion = searchParams.get('active-accordion') ?? '';
+  const selectedStrength = Number(searchParams.get('strength') ?? '0');
+
+  const setQueryParams = (name: string, value: string) => {
+    setSearchParams((prev) => {
+      prev.set(name, value);
+      return prev;
+    });
+  };
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if( event.key === 'Enter'){
       const value = inputRef.current?.value ?? '';
-      setSearchParams(prev => {
-        prev.set('name', value)
-
-        return prev;
-      })
-    }
-  }
+      setQueryParams('name', value);
+    };
+  };
 
   return (
     <>
@@ -46,7 +52,16 @@ export const SearchControls = () => {
 
           {/* Action buttons */}
           <div className="flex gap-2">
-            <Button variant="outline" className="h-12 bg-transparent">
+            <Button
+             variant={activeAccordion === 'advanced-filters' ? 'default' : 'outline' }
+             className="h-12"
+             onClick={() => {
+              if (activeAccordion === 'advanced-filters'){
+                setQueryParams('active-accordion', '')
+                return;
+              }
+              setQueryParams('active-accordion', 'advanced-filters')
+             }}>
               <Filter className="h-4 w-4 mr-2" />
               Filters
             </Button>
@@ -69,8 +84,8 @@ export const SearchControls = () => {
 
       {/* Advanced Filters */}
 
-      <Accordion type="single" collapsible value='item-1'>
-        <AccordionItem value="item-1">
+      <Accordion type="single" collapsible value={activeAccordion}>
+        <AccordionItem value="advanced-filters">
           <AccordionContent>
             <div className="bg-white rounded-lg p-6 mb-8 shadow-sm border">
               <div className="flex justify-between items-center mb-4">
@@ -104,8 +119,12 @@ export const SearchControls = () => {
                 </div>
               </div>
               <div className="mt-4">
-                <label className="text-sm font-medium">Minimum Strength: 0/10</label>
-                <Slider defaultValue={[5]} max={10} step={1} />
+                <label className="text-sm font-medium">Minimum Strength: {selectedStrength}/10</label>
+                <Slider
+                 defaultValue={[selectedStrength]}
+                 onValueChange={value => setQueryParams('strength', value[0].toString())}
+                 max={10}
+                 step={1} />
               </div>
             </div>
           </AccordionContent>
