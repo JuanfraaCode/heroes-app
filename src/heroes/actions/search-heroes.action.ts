@@ -33,7 +33,7 @@ export const searchHeroesAction = async(options: Options = {}) => {
     },
   });
 
-  return data.map(hero => ({
+  return data.map((hero) => ({
     ...hero,
     image: `${BASE_URL}/images/${hero.image}`,
   }));

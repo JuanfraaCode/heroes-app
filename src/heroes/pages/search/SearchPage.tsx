@@ -15,11 +15,10 @@ export const SearchPage = () => {
   const name = searchParams.get('name') ?? undefined;
   const strength = searchParams.get('strength') ?? undefined;
 
-  const { data: heroes = [], error ,isError } = useQuery({
+  const { data: heroes = [] } = useQuery({
     queryKey: ['search', {name, strength}],
     queryFn: () => searchHeroesAction({name, strength}),
     staleTime: 1000 * 60 * 5,
-    retry: false,
   });
 
 
@@ -44,13 +43,8 @@ export const SearchPage = () => {
 
     {/* Filter and search */}
     <SearchControls />
-    {
-      isError && <p>Error: {error.message}</p>
-    }
-    {
-     !isError && name && (
-     <HeroGrid heroes={heroes} />
-    )}
+    
+    <HeroGrid heroes={heroes} />
 
     </>
   );
