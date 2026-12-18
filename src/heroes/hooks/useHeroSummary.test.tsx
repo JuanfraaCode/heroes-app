@@ -34,7 +34,6 @@ describe('useHeroSummary', () => {
       wrapper: tanStackCustomProvider(),
     });
 
-
     expect(result.current.isLoading).toBe(true);
     expect(result.current.isError).toBe(false);
     expect(result.current.data).toBe(undefined);
@@ -69,5 +68,23 @@ describe('useHeroSummary', () => {
     expect(result.current.isError).toBe(false);
     expect(mockGetSummaryAction).toHaveBeenCalled();
 
+  });
+
+  test('should return error state when API call fails', async () =>{
+    const mockError = new Error('Failed to fetch summary');
+    mockGetSummaryAction.mockRejectedValue(mockError);
+
+    const { result } = renderHook(() => useHeroSummary(), {
+      wrapper: tanStackCustomProvider(),
+    });
+
+    await waitFor(() => {
+        expect(result.current.isError).toBe(true);
+    });
+
+    expect(result.current.error).toBeDefined()
+    expect(result.current.isLoading).toBe(false)
+    expect(mockGetSummaryAction).toHaveBeenCalled()
+    expect(result.current.error?.message).toBe('Failed to fetch summary');
   });
 });
