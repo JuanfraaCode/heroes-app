@@ -48,7 +48,6 @@ describe('getSummaryAction', () => {
         heroCount: expect.any(Number),
         villainCount: expect.any(Number),
       }
-
     );
   });
 });
