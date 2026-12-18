@@ -25,7 +25,6 @@ export const getHeroesByPageAction = async(
       category: category,
     },
   });
-  console.log({data});
 
   const heroes = data.heroes.map(hero => ({
     ...hero,
