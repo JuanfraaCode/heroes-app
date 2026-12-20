@@ -55,15 +55,23 @@ describe('appRouter', () => {
     render(<RouterProvider router={router}/>);
     
     expect(screen.getByTestId('hero-page').innerHTML).toContain('superman');
-});
+  });
 
-test('should render search page at /search path', async () => {
+  test('should render search page at /search path', async () => {
     const router = createMemoryRouter(appRouter.routes, {
         initialEntries: ['/search'],
     });
     render(<RouterProvider router={router}/>);
 
     expect(await screen.findByTestId('search-page')).toBeDefined();
+  });
 
-  })
+  test('should redirect to home page for unknown routes', () => {
+    const router = createMemoryRouter(appRouter.routes, {
+        initialEntries: ['/otra-pagina-rara'],
+    });
+    render(<RouterProvider router={router}/>);
+
+    expect(screen.findByTestId('home-page')).toBeDefined();
+  });
 }); 
