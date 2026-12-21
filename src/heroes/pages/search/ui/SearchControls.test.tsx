@@ -55,7 +55,7 @@ describe('SearchControls', () => {
     expect(slider.getAttribute('aria-valuenow')).toBe('1');
 });
 
-test('should accordion be open when active-accordion param is set', () => {})
+test('should accordion be open when active-accordion param is not set', () => {})
   renderWithRouter(['/?name=Batman']);
 
   const accordion = screen.getByTestId('accordion');
